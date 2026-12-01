@@ -1,20 +1,15 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage';
 import { CartPage } from '../pages/CartPage';
-    import { users } from '../utils/env';
-
 
 test.describe('Cart', () => {
 
-  // Runs before EACH test in this describe block
+  // Already logged in via storageState, so just open the products page
   test.beforeEach(async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.goto();
-    await loginPage.login(users.standard.username, users.standard.password);
+    const inventoryPage = new InventoryPage(page);
+    await inventoryPage.goto();
   });
 
-  // Runs after EACH test: extra logging when a test fails
   test.afterEach(async ({ page }, testInfo) => {
     if (testInfo.status !== testInfo.expectedStatus) {
       console.log(`❌ "${testInfo.title}" failed on page: ${page.url()}`);
