@@ -27,3 +27,10 @@ jobs:
         name: playwright-report
         path: playwright-report/
         retention-days: 30
+
+    - name: Run Playwright tests
+      run: npx playwright test
+      env:
+        STANDARD_USER: ${{ vars.STANDARD_USER }}
+        LOCKED_USER: ${{ vars.LOCKED_USER }}
+        SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }} 
